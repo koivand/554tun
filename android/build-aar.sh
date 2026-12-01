@@ -15,6 +15,7 @@ echo "[3/4] gomobile init"
 gomobile init
 
 echo "[4/4] build AAR"
+mkdir -p "$HERE/app/libs"
 gomobile bind -target=android -androidapi 21 \
     -ldflags="-checklinkname=0" \
     -o "$HERE/app/libs/cloaktun.aar" \
