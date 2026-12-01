@@ -16,6 +16,7 @@ gomobile init
 
 echo "[4/4] build AAR"
 gomobile bind -target=android -androidapi 21 \
+    -ldflags="-checklinkname=0" \
     -o "$HERE/app/libs/cloaktun.aar" \
     github.com/rtspcloak/cloaktun
 
