@@ -7,9 +7,8 @@ go install golang.org/x/mobile/cmd/gomobile@latest
 go install golang.org/x/mobile/cmd/gobind@latest
 export PATH="$PATH:$(go env GOPATH)/bin"
 
-echo "[2/4] add golang.org/x/mobile to the module graph"
+echo "[2/4] resolve module deps (tools.go keeps golang.org/x/mobile in the graph)"
 cd "$HERE/../androidlib"
-go get golang.org/x/mobile/bind@latest
 go mod tidy
 
 echo "[3/4] gomobile init"
