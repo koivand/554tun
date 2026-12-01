@@ -1,20 +1,21 @@
 #!/usr/bin/env bash
-# Builds the Go library cloaktun into an AAR and places it in app/libs/.
-# Requirements: Go 1.21+, Android NDK, ANDROID_NDK_HOME set, internet access.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
-echo "[1/3] install gomobile (once)"
+echo "[1/4] install gomobile + gobind"
 go install golang.org/x/mobile/cmd/gomobile@latest
 go install golang.org/x/mobile/cmd/gobind@latest
 export PATH="$PATH:$(go env GOPATH)/bin"
 
-echo "[2/3] gomobile init"
+echo "[2/4] add golang.org/x/mobile to the module graph"
+cd "$HERE/../androidlib"
+go get golang.org/x/mobile/bind@latest
+go mod tidy
+
+echo "[3/4] gomobile init"
 gomobile init
 
-echo "[3/3] build AAR"
-cd "$HERE/../androidlib"
-go mod tidy
+echo "[4/4] build AAR"
 gomobile bind -target=android -androidapi 21 \
     -o "$HERE/app/libs/cloaktun.aar" \
     github.com/rtspcloak/cloaktun
