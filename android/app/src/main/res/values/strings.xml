@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">rtspcloak</string>
+
+    <string name="label_server">Server (IP:port)</string>
+    <string name="label_psk">PSK (shared secret)</string>
+    <string name="label_cipher">Cipher</string>
+    <string name="label_shape">Camera shaping, kbps (0 = off)</string>
+
+    <string name="btn_connect">Connect</string>
+    <string name="btn_disconnect">Disconnect</string>
+
+    <string name="status_connected">Connected</string>
+    <string name="status_disconnected">Disconnected</string>
+
+    <string name="notif_title">rtspcloak</string>
+    <string name="notif_text">Tunnel active (camera camouflage)</string>
+    <string name="notif_channel">VPN</string>
+</resources>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_name"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:paddingBottom="16dp" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_server" />
+    <EditText
+        android:id="@+id/server"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="203.0.113.7:554"
+        android:inputType="textNoSuggestions" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_psk" android:paddingTop="12dp" />
+    <EditText
+        android:id="@+id/psk"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textPassword" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_cipher" android:paddingTop="12dp" />
+    <EditText
+        android:id="@+id/cipher"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="chacha20-ietf-poly1305"
+        android:inputType="textNoSuggestions" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_shape" android:paddingTop="12dp" />
+    <EditText
+        android:id="@+id/shape"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="0"
+        android:inputType="number" />
+
+    <Button
+        android:id="@+id/toggle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/btn_connect" />
+
+    <TextView
+        android:id="@+id/status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/status_disconnected"
+        android:textSize="16sp" />
+</LinearLayout>

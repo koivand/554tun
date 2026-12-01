@@ -1,0 +1,19 @@
+# Конфиг КЛИЕНТА для ПК (SOCKS5 на 127.0.0.1:1080).
+{
+  "mode": "client",
+  "server": "ВАШ_IP:554",
+  "psk": "ЗАМЕНИТЕ-на-длинный-общий-секрет",
+  "cipher": "chacha20-ietf-poly1305",
+  "socks": "127.0.0.1:1080",
+  "shaping": {
+    "enabled": true,
+    "mode": "cbr",
+    "bitrate_kbps": 1000,
+    "interval_ms": 25,
+    "jitter_ms": 4,
+    "frame_bytes": 1100,
+    "keyframe_every": 40,
+    "keyframe_mult": 3,
+    "idle_fill": true
+  }
+}

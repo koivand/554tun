@@ -1,0 +1,15 @@
+[Unit]
+Description=rtspcloak server (RTSP/RTP-camouflaged tunnel)
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/rtspcloak.env
+ExecStart=/opt/rtspcloak/rtspcloak server -listen 0.0.0.0:${PORT} -psk ${PSK} -cipher ${CIPHER} -shape
+Restart=on-failure
+RestartSec=5
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

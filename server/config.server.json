@@ -1,0 +1,21 @@
+# Конфиг СЕРВЕРА (на VPS). Комментарии — только отдельными строками (// или #).
+{
+  "mode": "server",
+  "listen": "0.0.0.0:554",
+  "psk": "ЗАМЕНИТЕ-на-длинный-общий-секрет",
+  "cipher": "chacha20-ietf-poly1305",
+  "shaping": {
+    "enabled": true,
+    "mode": "cbr",
+    "bitrate_kbps": 3000,
+    "interval_ms": 25,
+    "jitter_ms": 4,
+    "frame_bytes": 1100,
+    "keyframe_every": 40,
+    "keyframe_mult": 3,
+    "idle_fill": true
+  }
+}
+# cipher: aes-256-gcm | aes-128-gcm | chacha20-ietf-poly1305
+# shaping.mode: cbr = постоянный битрейт (лучшая маскировка), vbr = только ритм кадров
+# psk, cipher и shaping.enabled ДОЛЖНЫ совпадать на сервере и клиенте
